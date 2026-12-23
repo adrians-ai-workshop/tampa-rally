@@ -20,6 +20,7 @@ int main(int argc, char** argv) {
 #ifdef _WIN32
   if (AttachConsole(ATTACH_PARENT_PROCESS) && GetFileType(GetStdHandle(STD_OUTPUT_HANDLE)) != FILE_TYPE_DISK && GetFileType(GetStdHandle(STD_OUTPUT_HANDLE)) != FILE_TYPE_PIPE) { freopen("CONOUT$", "w", stdout); }
 #endif
+  installCrashHandler();
   auto has = [&](const char* k) { for (int i = 1; i < argc; i++) if (!strcmp(argv[i], k)) return true; return false; };
   if (has("--cook")) { cookWorld(assetPath("world.pak"), assetPath("world.bin")); return 0; }
   if (has("--simulate")) { static World w; if (!loadWorld(w, assetPath("world.bin"))) fatal("assets/world.bin is missing"); Track t; t.init(w.track); return simulateReport(t) ? 0 : 1; }

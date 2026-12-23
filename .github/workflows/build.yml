@@ -52,6 +52,7 @@ jobs:
           Copy-Item TampaRally.exe, TampaRally-Integrated.exe, README.md, THIRD-PARTY-NOTICES.txt $dir
           Copy-Item assets\world.bin, assets\shaders, assets\fonts "$dir\assets" -Recurse
           Compress-Archive $dir "$dir.zip"
+          Compress-Archive TampaRally.pdb, TampaRally-Integrated.pdb "dist\TampaRally-$name-symbols.zip"
           $hash = (Get-FileHash "$dir.zip" -Algorithm SHA256).Hash.ToLower()
           "$hash  $(Split-Path "$dir.zip" -Leaf)" | Set-Content "$dir.zip.sha256"
 

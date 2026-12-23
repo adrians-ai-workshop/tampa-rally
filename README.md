@@ -47,6 +47,21 @@ time-trial ghost are kept in a `save` folder next to the program.
   frame rate
 - Every sound, including the V8s and the soundtrack, is synthesised while you play
 
+## Performance
+
+Averaged over a full race on one laptop:
+
+| GPU | Setting | Output | Average | 1% low |
+|---|---|---|---|---|
+| RTX 4070 Laptop | High | 2560x1440, native | 254 fps | 195 fps |
+| Intel UHD (i9-14900HX) | Integrated | 2560x1600, upscaled from about 1024x640 | 53 fps | 35 fps |
+
+The Intel figure was measured through Mesa's Direct3D 12 layer, which also crashed in some runs. Intel's own OpenGL driver has not
+been tested yet, so reports are welcome.
+
+If the game crashes, it writes the call stack to `save/log.txt`. Please attach that file to an issue. The symbols zip on each release
+contains the matching `.pdb` files.
+
 ## Build
 
 You need Visual Studio with the C++ workload, CMake 3.24+, Git, Python 3, and Chrome or Edge.

@@ -32,7 +32,7 @@ struct Rng { u32 a; explicit Rng(u32 s = 1) : a(s) {}
   float operator()() { a += 0x6D2B79F5u; u32 t = (a ^ a >> 15) * (1 | a); t = (t + (t ^ t >> 7) * (61 | t)) ^ t; return float((t ^ t >> 14) / 4294967296.0); }
   float operator()(float lo, float hi) { return lo + (hi - lo) * (*this)(); } };
 
-void logf(const char* fmt, ...);
+void logf(const char* fmt, ...); void installCrashHandler();
 [[noreturn]] void fatal(const char* fmt, ...); // message box + exit, so a failed start is never a silent blank window
 str assetPath(const str& rel);
 str savePath(const str& rel);
