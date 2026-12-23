@@ -49,7 +49,7 @@ jobs:
           $name = if ($env:GITHUB_REF_TYPE -eq 'tag') { $env:GITHUB_REF_NAME } else { $env:GITHUB_SHA.Substring(0, 7) }
           $dir = "dist\TampaRally-$name-windows-x64"
           New-Item -ItemType Directory -Force "$dir\assets" | Out-Null
-          Copy-Item TampaRally.exe, TampaRally-Integrated.exe, README.md, THIRD-PARTY-NOTICES.txt $dir
+          Copy-Item TampaRally.exe, TampaRally-Integrated.exe, README.md, LICENSE, THIRD-PARTY-NOTICES.txt $dir
           Copy-Item assets\world.bin, assets\shaders, assets\fonts "$dir\assets" -Recurse
           Compress-Archive $dir "$dir.zip"
           Compress-Archive TampaRally.pdb, TampaRally-Integrated.pdb "dist\TampaRally-$name-symbols.zip"

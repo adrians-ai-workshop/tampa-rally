@@ -94,6 +94,11 @@ are generated.
 Drivers, cars and billboards are fictional. Real place and business names appear only as landmarks. This project is not affiliated
 with or endorsed by any of them.
 
+## License
+
+The game's own code and content are under the [MIT License](LICENSE). The map data, fonts and bundled libraries keep their own
+licences, listed below.
+
 ## Credits
 
 Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0. Built with SDL 3, GLM, meshoptimizer,
