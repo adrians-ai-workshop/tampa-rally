@@ -1,6 +1,6 @@
 # Tampa Bay Sundown Rally
 
-[![Build](https://github.com/adrianmaule/tampa-rally/actions/workflows/build.yml/badge.svg)](https://github.com/adrianmaule/tampa-rally/actions/workflows/build.yml)
+[![Build](https://github.com/adrians-ai-workshop/tampa-rally/actions/workflows/build.yml/badge.svg)](https://github.com/adrians-ai-workshop/tampa-rally/actions/workflows/build.yml)
 
 A native C++ arcade racer around the real Tampa Bay interstate loop: I-275 over the Sunshine Skyway and Howard Frankland, I-4
 through Ybor and the fairgrounds, I-75 down through Brandon and Riverview, then back to the Skyway tolls. One 25.4 km lap, eight
@@ -15,7 +15,7 @@ cars, and the sun sets while you drive.
 
 ## Play
 
-Download the zip from [Releases](https://github.com/adrianmaule/tampa-rally/releases/latest), extract it anywhere and run
+Download the zip from [Releases](https://github.com/adrians-ai-workshop/tampa-rally/releases/latest), extract it anywhere and run
 `TampaRally.exe`. Keep the `assets` folder next to it. It needs 64-bit Windows and a graphics driver with OpenGL 4.6.
 
 The program is not code-signed, so Windows SmartScreen may warn the first time you run it.
