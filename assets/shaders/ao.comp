@@ -1,0 +1,8 @@
+// Half-resolution horizon AO from the prepass depth
+#include "common.glsl"
+layout(local_size_x=8,local_size_y=8) in; layout(r8,binding=0) uniform writeonly image2D uOut; uniform vec4 uProj; // 1/P00, 1/P11, radius px scale
+vec3 vp(vec2 uv){ float z=wet.z/max(textureLod(uDepthLo,uv,0.).r,1e-6); return vec3((uv*2.-1.)*uProj.xy*z,-z); }
+void main(){ ivec2 px=ivec2(gl_GlobalInvocationID.xy), sz=imageSize(uOut); if(any(greaterThanEqual(px,sz))) return; vec2 it=1./vec2(sz), uv=(vec2(px)+.5)*it; vec3 P=vp(uv); if(-P.z>260.){ imageStore(uOut,px,vec4(1.)); return; }
+  vec3 dx1=vp(uv+vec2(it.x,0.))-P, dx0=P-vp(uv-vec2(it.x,0.)), dy1=vp(uv+vec2(0.,it.y))-P, dy0=P-vp(uv-vec2(0.,it.y)); vec3 N=normalize(cross(abs(dx1.z)<abs(dx0.z)?dx1:dx0,abs(dy1.z)<abs(dy0.z)?dy1:dy0));
+  float rad=1.9, rp=min(uProj.z*rad/-P.z,float(sz.y)*.22), j=ign(vec2(px)+5.588*mod(misc.z,8.)), oc=0.; if(rp<1.5){ imageStore(uOut,px,vec4(1.)); return; }
+  for(int a=0;a<4;a++){ float th=(float(a)+j)*.7853982*2.; vec2 dr=vec2(cos(th),sin(th)); float hz=.08; for(int s=0;s<4;s++){ float r=(float(s)+fract(j*7.13+float(a)*.37)+.35)/4.*rp; vec3 Q=vp(uv+dr*r*it)-P; float l=length(Q), h=dot(Q,N)/max(l,1e-4); hz=max(hz,h*sat(1.-sq(l/(rad*1.6)))); } oc+=hz-.08; } imageStore(uOut,px,vec4(pow(sat(1.-oc*.25*1.25),1.35))); }

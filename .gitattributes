@@ -1,0 +1,5 @@
+* text=auto
+*.bat text eol=crlf
+tools/bake/gen/** linguist-vendored
+tools/bake/vendor/** linguist-vendored
+third_party/** linguist-vendored

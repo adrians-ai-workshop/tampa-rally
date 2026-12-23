@@ -1,0 +1,3 @@
+#include "common.glsl"
+in vec2 u; in vec4 c; flat in vec4 k; in float vz; layout(location=0) out vec4 oC;
+void main(){ float r=length(u), a=smoothstep(1.,0.,r); if(k.x>.5&&k.x<1.5){ float n=texture(uNoise,u*.24+k.w).r*.7+texture(uNoise,u*.6+k.w*3.).g*.3; a=smoothstep(1.,.15,r+n*.75-.28); } else if(k.x>1.5&&k.x<2.5) a=exp(-r*r*9.)*.75+exp(-r*3.2)*.35*smoothstep(1.,.6,r); else if(k.x>2.5){ float t=u.y*.5+.5, x=abs(u.x); float w=mix(.95,.12,t); a=smoothstep(w,.0,x)*pow(1.-t,1.4)*smoothstep(0.,.04,t); vec3 q=mix(vec3(1.4,2.6,6.),vec3(5.,1.5,.25),smoothstep(.05,.7,t)); oC=vec4(q*a*c.rgb,0.); return; } if(a<=0.) discard; oC=c*a; }
